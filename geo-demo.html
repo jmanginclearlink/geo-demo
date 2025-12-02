@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo Page Settings System - Complete Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+            color: #2c3338;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: #667eea;
+            border-color: white;
+        }
+
+        /* Content Container */
+        .content-container {
+            display: none;
+        }
+
+        .content-container.active {
+            display: block;
+        }
+
+        /* Geo Page Settings Styles */
+        .geo-page-header {
+            background-color: #fff;
+            padding: 20px 30px;
+            margin: 30px auto;
+            max-width: 1400px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .geo-page-header h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .geo-page-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .provider-type-container {
+            display: grid;
+            gap: 30px;
+            margin: 20px auto;
+            max-width: 1400px;
+            padding: 0 20px;
+        }
+
+        .provider-box {
+            background-color: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .provider-box-header {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .default-layout-section {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .default-layout-section h3 {
+            font-size: 16px;
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .current-default {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 12px;
+            font-size: 14px;
+            color: #495057;
+        }
+
+        .edit-link {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 5px;
+        }
+
+        .available-layouts-section h3 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .layout-item {
+            background-color: #fff;
+            border: 1px dashed #dee2e6;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .layout-info {
+            font-size: 14px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .assignment-section {
+            margin-bottom: 15px;
+        }
+
+        .assignment-label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .assignment-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .add-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .assigned-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background-color: #e8f4f8;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .remove-button {
+            background-color: transparent;
+            border: none;
+            color: #e74c3c;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* WordPress Editor Styles */
+        .wp-admin-bar {
+            background: #1d2327;
+            color: #f0f0f1;
+            padding: 0 20px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .wp-content-wrap {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .wp-heading-inline {
+            font-size: 23px;
+            font-weight: 400;
+            margin: 0 0 20px;
+        }
+
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .editor-main {
+            background: #fff;
+            border: 1px solid #c3c4c7;
+            border-radius: 4px;
+        }
+
+        .editor-header {
+            padding: 20px;
+            border-bottom: 1px solid #dcdcde;
+        }
+
+        .editor-title {
+            width: 100%;
+            font-size: 24px;
+            font-weight: 400;
+            padding: 10px;
+            border: 1px solid #dcdcde;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .elementor-button-area {
+            padding: 15px 20px;
+            border-bottom: 1px solid #dcdcde;
+            background: #f6f7f7;
+        }
+
+        .elementor-button {
+            background: #6c4bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .meta-box {
+            background: #fff;
+            border: 1px solid #c3c4c7;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .meta-box-header {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dcdcde;
+            font-weight: 600;
+            font-size: 14px;
+            background: #f6f7f7;
+        }
+
+        .meta-box-content {
+            padding: 15px;
+        }
+
+        .items-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .item-entry {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            background: #f6f7f7;
+            border: 1px solid #dcdcde;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        /* Campaign Editor Styles */
+        .page-header {
+            background-color: #fff;
+            padding: 20px 30px;
+            margin: 30px auto 20px;
+            max-width: 1400px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2271b1;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #f0f0f1;
+            color: #2c3338;
+            border: 1px solid #c3c4c7;
+        }
+
+        .tabs {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin: 0 auto 20px;
+            max-width: 1400px;
+        }
+
+        .tab-list {
+            display: flex;
+            border-bottom: 2px solid #f0f0f1;
+            padding: 0 20px;
+        }
+
+        .tab-button {
+            padding: 15px 25px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #646970;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-button.active {
+            color: #2271b1;
+            border-bottom-color: #2271b1;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-section-header {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3338;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f1;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #8c8f94;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .provider-item {
+            background: #f9f9f9;
+            border: 1px solid #dcdcde;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .provider-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dcdcde;
+        }
+
+        .provider-overrides {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .editor-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav-bar">
+        <div class="nav-container">
+            <div class="nav-title">🌍 Geo Page Settings System</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showView('geo-settings')">Main Settings</button>
+                <button class="nav-btn" onclick="showView('wp-editor')">WordPress Editor</button>
+                <button class="nav-btn" onclick="showView('campaign-editor')">Campaign Editor</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View 1: Geo Page Settings -->
+    <div id="geo-settings" class="content-container active">
+        <div class="geo-page-header">
+            <h1>Geo Page Settings</h1>
+            <p>Configure default page layouts for provider types and manage relationships with location segments and campaigns</p>
+        </div>
+
+        <div class="provider-type-container">
+            <div class="provider-box">
+                <div class="provider-box-header">Provider Type: Internet</div>
+
+                <div class="default-layout-section">
+                    <h3>Default Layout Configuration</h3>
+                    <div class="form-group">
+                        <label for="internet-default">Select Default Layout:</label>
+                        <select id="internet-default">
+                            <option value="">-- Select a layout --</option>
+                            <option value="123" selected>Fiber Internet Layout</option>
+                            <option value="124">DSL Internet Layout</option>
+                            <option value="125">Cable Internet Layout</option>
+                        </select>
+                    </div>
+                    <div class="current-default">
+                        <strong>Current Default:</strong> Post ID: 123 | Fiber Internet Layout | <a href="#" class="edit-link">[Edit]</a>
+                    </div>
+                </div>
+
+                <div class="available-layouts-section">
+                    <h3>Available Layouts for This Provider Type</h3>
+
+                    <div class="layout-item">
+                        <div class="layout-info">
+                            <span style="font-weight: 600; color: #7f8c8d;">Post ID: 123</span> |
+                            <span style="font-weight: 600;">Fiber Internet Layout</span> |
+                            <a href="#" class="edit-link">[Edit]</a>
+                        </div>
+
+                        <div class="assignment-section">
+                            <div class="assignment-label">📍 Location Segments</div>
+                            <div class="assignment-list">
+                                <button class="add-button">+ Add Segment</button>
+                                <div class="assigned-item">
+                                    <span>Xfinity Q1 2026 Northeast (45 ZIPs)</span>
+                                    <button class="remove-button">×</button>
+                                </div>
+                                <div class="assigned-item">
+                                    <span>Major Metro Markets (12 cities)</span>
+                                    <button class="remove-button">×</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="assignment-section">
+                            <div class="assignment-label">🎯 Campaigns</div>
+                            <div class="assignment-list">
+                                <button class="add-button">+ Add Campaign</button>
+                                <div class="assigned-item">
+                                    <span>Xfinity Q1 2026 Northeast</span>
+                                    <button class="remove-button">×</button>
+                                </div>
+                                <div class="assigned-item">
+                                    <span>Gigabit Upgrade Promo</span>
+                                    <button class="remove-button">×</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="provider-box">
+                <div class="provider-box-header">Provider Type: TV</div>
+
+                <div class="default-layout-section">
+                    <h3>Default Layout Configuration</h3>
+                    <div class="form-group">
+                        <label for="tv-default">Select Default Layout:</label>
+                        <select id="tv-default">
+                            <option value="">-- Select a layout --</option>
+                            <option value="201" selected>Cable TV Layout</option>
+                            <option value="202">Streaming TV Layout</option>
+                            <option value="203">Satellite TV Layout</option>
+                        </select>
+                    </div>
+                    <div class="current-default">
+                        <strong>Current Default:</strong> Post ID: 201 | Cable TV Layout | <a href="#" class="edit-link">[Edit]</a>
+                    </div>
+                </div>
+
+                <div class="available-layouts-section">
+                    <h3>Available Layouts for This Provider Type</h3>
+
+                    <div class="layout-item">
+                        <div class="layout-info">
+                            <span style="font-weight: 600; color: #7f8c8d;">Post ID: 201</span> |
+                            <span style="font-weight: 600;">Cable TV Layout</span> |
+                            <a href="#" class="edit-link">[Edit]</a>
+                        </div>
+
+                        <div class="assignment-section">
+                            <div class="assignment-label">📍 Location Segments</div>
+                            <div class="assignment-list">
+                                <button class="add-button">+ Add Segment</button>
+                                <div class="assigned-item">
+                                    <span>Comcast Markets 2026 (8 cities)</span>
+                                    <button class="remove-button">×</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="assignment-section">
+                            <div class="assignment-label">🎯 Campaigns</div>
+                            <div class="assignment-list">
+                                <button class="add-button">+ Add Campaign</button>
+                                <div class="assigned-item">
+                                    <span>Xfinity TV Q1 2026</span>
+                                    <button class="remove-button">×</button>
+                                </div>
+                                <div class="assigned-item">
+                                    <span>Premium Channels Bundle</span>
+                                    <button class="remove-button">×</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View 2: WordPress Editor -->
+    <div id="wp-editor" class="content-container">
+        <div class="wp-admin-bar">WordPress Admin Bar</div>
+
+        <div class="wp-content-wrap">
+            <h1 class="wp-heading-inline">Edit Page Layout</h1>
+
+            <div class="editor-container">
+                <div class="editor-main">
+                    <div class="editor-header">
+                        <input type="text" class="editor-title" value="Fiber Internet Layout" placeholder="Add title">
+                        <div style="font-size: 13px; color: #646970; padding: 5px 10px;">
+                            Permalink: <span style="color: #2271b1;">https://example.com/geo-layout/fiber-internet-layout/</span>
+                        </div>
+                    </div>
+
+                    <div class="elementor-button-area">
+                        <button class="elementor-button">✏️ Edit with Elementor</button>
+                        <span style="margin-left: 15px; font-size: 13px; color: #646970;">
+                            Use Elementor to design the page content and layout
+                        </span>
+                    </div>
+
+                    <div style="padding: 20px; min-height: 200px; background: #f9f9f9; text-align: center; color: #646970;">
+                        <p style="font-size: 14px;">Click "Edit with Elementor" to design this page layout.</p>
+                        <p style="font-size: 12px; margin-top: 10px;">The content will be built using Elementor's drag-and-drop interface.</p>
+                    </div>
+
+                    <div class="meta-box">
+                        <div class="meta-box-header">📍 Location Segments</div>
+                        <div class="meta-box-content">
+                            <p style="margin-bottom: 15px; font-size: 13px;">
+                                <strong>Assign location segments to this layout:</strong>
+                            </p>
+
+                            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <select style="flex: 1; padding: 8px; border: 1px solid #8c8f94; border-radius: 4px;">
+                                    <option value="">-- Select a segment to add --</option>
+                                    <option value="503">Rural Areas (28 ZIPs)</option>
+                                    <option value="504">Major Metro Areas (8 cities)</option>
+                                </select>
+                                <button class="btn btn-primary" style="white-space: nowrap;">+ Add Segment</button>
+                            </div>
+
+                            <strong style="display: block; margin-bottom: 10px; font-size: 13px;">Assigned Segments:</strong>
+                            <ul class="items-list">
+                                <li class="item-entry">
+                                    <span style="font-size: 18px;">📍</span>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">Northeast ZIP Codes</div>
+                                        <div style="font-size: 12px; color: #646970;">
+                                            Post ID: 501 | Type: ZIP Codes | 45 items | <a href="#" style="color: #2271b1;">Edit</a>
+                                        </div>
+                                    </div>
+                                    <button style="background: transparent; border: none; color: #b32d2e; cursor: pointer; font-size: 18px;">×</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="meta-box">
+                        <div class="meta-box-header">🎯 Campaigns</div>
+                        <div class="meta-box-content">
+                            <p style="margin-bottom: 15px; font-size: 13px;">
+                                <strong>Assign campaigns to this layout:</strong>
+                            </p>
+
+                            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <select style="flex: 1; padding: 8px; border: 1px solid #8c8f94; border-radius: 4px;">
+                                    <option value="">-- Select a campaign to add --</option>
+                                    <option value="703">Premium Channels Discount (Active)</option>
+                                </select>
+                                <button class="btn btn-primary" style="white-space: nowrap;">+ Add Campaign</button>
+                            </div>
+
+                            <strong style="display: block; margin-bottom: 10px; font-size: 13px;">Assigned Campaigns:</strong>
+                            <ul class="items-list">
+                                <li class="item-entry">
+                                    <span style="font-size: 18px;">🎯</span>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">Gigabit Upgrade Promo</div>
+                                        <div style="font-size: 12px; color: #646970;">
+                                            Post ID: 701 | Status: <span style="color: #00a32a; font-weight: 600;">Active ✓</span> | Priority: High | <a href="#" style="color: #2271b1;">Edit</a>
+                                        </div>
+                                    </div>
+                                    <button style="background: transparent; border: none; color: #b32d2e; cursor: pointer; font-size: 18px;">×</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="meta-box">
+                        <div class="meta-box-header">Publish</div>
+                        <div class="meta-box-content">
+                            <div style="padding: 10px 0; border-bottom: 1px solid #dcdcde; font-size: 13px;">
+                                <strong>Status:</strong> Published
+                            </div>
+                            <div style="padding: 10px 0; font-size: 13px;">
+                                <strong>Published on:</strong><br>Jan 15, 2025 @ 10:30
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;">Update</button>
+                        </div>
+                    </div>
+
+                    <div class="meta-box">
+                        <div class="meta-box-header">Provider Type Settings</div>
+                        <div class="meta-box-content">
+                            <p style="margin-bottom: 10px; font-size: 13px;"><strong>Select Provider Type:</strong></p>
+                            <div style="margin: 10px 0;">
+                                <label style="display: block; padding: 8px 0; cursor: pointer;">
+                                    <input type="radio" name="provider_type" value="internet" checked> Internet
+                                </label>
+                                <label style="display: block; padding: 8px 0; cursor: pointer;">
+                                    <input type="radio" name="provider_type" value="tv"> TV
+                                </label>
+                            </div>
+                            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #dcdcde;">
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                    <input type="checkbox" checked> Set as default layout for this provider type
+                                </label>
+                            </div>
+                            <div style="background: #fcf3cf; border-left: 4px solid #f1c40f; padding: 8px 12px; margin-top: 10px; font-size: 12px;">
+                                ⭐ This is currently the default Internet layout
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View 3: Campaign Editor -->
+    <div id="campaign-editor" class="content-container">
+        <div class="page-header">
+            <h1>Edit Campaign: Xfinity Q1 2026 Northeast</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary">Preview</button>
+                <button class="btn btn-primary">Save Campaign</button>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab-list">
+                <button class="tab-button active" onclick="switchCampaignTab(0)">General Settings</button>
+                <button class="tab-button" onclick="switchCampaignTab(1)">Provider Configuration</button>
+                <button class="tab-button" onclick="switchCampaignTab(2)">URL Parameters</button>
+                <button class="tab-button" onclick="switchCampaignTab(3)">Display Options</button>
+            </div>
+
+            <div class="tab-content active">
+                <div class="form-section">
+                    <div class="form-section-header">Basic Information</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Campaign Name *</label>
+                            <input type="text" value="Xfinity Q1 2026 Northeast">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Status</label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="background: #d7f0d7; color: #1e5e1e; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">Active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" value="2026-01-01">
+                        </div>
+
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" value="2026-03-31">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select>
+                                <option>Low</option>
+                                <option selected>Normal</option>
+                                <option>High</option>
+                                <option>Critical</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Description</label>
+                            <textarea style="min-height: 100px;">Q1 2026 campaign targeting Xfinity fiber markets in the Northeast region with special promotional pricing.</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="form-section">
+                    <div class="form-section-header">Provider Display List</div>
+
+                    <div class="provider-item">
+                        <div class="provider-item-header">
+                            <div style="font-size: 16px; font-weight: 600;">⋮⋮ Xfinity Internet</div>
+                            <div style="display: flex; gap: 8px;">
+                                <button style="background: none; border: none; cursor: pointer;">📋</button>
+                                <button style="background: none; border: none; cursor: pointer; color: #d63638;">🗑️</button>
+                            </div>
+                        </div>
+
+                        <div class="provider-overrides">
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Custom Title</label>
+                                <input type="text" value="Xfinity Gigabit Pro" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">CTA Text</label>
+                                <input type="text" value="Get Gigabit Speed" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Conversion Link</label>
+                                <input type="url" value="https://xfinity.com/northeast-q1-2026" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Price Override</label>
+                                <input type="text" value="$59.99/mo" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Speed Override</label>
+                                <input type="text" value="2000 Mbps" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Badge Text</label>
+                                <input type="text" value="Q1 Special" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="provider-item">
+                        <div class="provider-item-header">
+                            <div style="font-size: 16px; font-weight: 600;">⋮⋮ Verizon Fios</div>
+                            <div style="display: flex; gap: 8px;">
+                                <button style="background: none; border: none; cursor: pointer;">📋</button>
+                                <button style="background: none; border: none; cursor: pointer; color: #d63638;">🗑️</button>
+                            </div>
+                        </div>
+
+                        <div class="provider-overrides">
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Custom Title</label>
+                                <input type="text" value="Verizon Fios Gigabit" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">CTA Text</label>
+                                <input type="text" value="View Plans" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Conversion Link</label>
+                                <input type="url" value="https://verizon.com/fios-northeast" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Price Override</label>
+                                <input type="text" value="$64.99/mo" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Speed Override</label>
+                                <input type="text" placeholder="1000 Mbps" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                            <div>
+                                <label style="font-size: 12px; font-weight: 500; color: #646970; display: block; margin-bottom: 5px;">Badge Text</label>
+                                <input type="text" value="Limited Time" style="padding: 8px 10px; font-size: 13px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="form-section">
+                    <div class="form-section-header">URL Parameter Configuration</div>
+
+                    <div style="display: grid; grid-template-columns: 200px 1fr 150px auto; gap: 15px; align-items: end; margin-bottom: 15px; padding: 15px; background: #f9f9f9; border-radius: 6px;">
+                        <div class="form-group">
+                            <label>Parameter Name</label>
+                            <input type="text" value="utm_source">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" value="Marketing source identifier">
+                        </div>
+                        <div class="form-group">
+                            <label>Action</label>
+                            <select>
+                                <option>Track Only</option>
+                                <option selected>Append to Links</option>
+                                <option>Replace in Links</option>
+                                <option>Trigger Display</option>
+                            </select>
+                        </div>
+                        <button style="background: none; border: none; color: #d63638; cursor: pointer; font-size: 16px;">🗑️</button>
+                    </div>
+
+                    <button class="btn btn-primary">+ Add URL Parameter</button>
+                </div>
+            </div>
+
+            <div class="tab-content">
+                <div class="form-section">
+                    <div class="form-section-header">Page Display Settings</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Page Title Override</label>
+                            <input type="text" value="Best Internet Deals - Q1 2026">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Page Headline</label>
+                            <input type="text" value="Exclusive Northeast Fiber Deals">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Page Description</label>
+                            <textarea style="min-height: 80px;">Compare the best fiber internet providers in the Northeast. Special Q1 2026 promotional pricing available.</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showView(viewId) {
+            // Hide all views
+            document.querySelectorAll('.content-container').forEach(container => {
+                container.classList.remove('active');
+            });
+
+            // Remove active from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected view
+            document.getElementById(viewId).classList.add('active');
+
+            // Activate corresponding button
+            event.target.classList.add('active');
+        }
+
+        function switchCampaignTab(index) {
+            const buttons = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+
+            buttons.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            contents.forEach((content, i) => {
+                content.classList.toggle('active', i === index);
+            });
+        }
+
+        // Prevent form submissions
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
